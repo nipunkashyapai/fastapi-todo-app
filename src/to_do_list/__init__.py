@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from to_do_list.schema import TaskResponse, TaskCreate
 
 tasks:list[dict] = [
     {
@@ -108,8 +109,13 @@ def get_task(
         detail = "Task not found"
     )
 
+
+
 ### API routes
-@app.get("/api/tasks")
+@app.get(
+        "/api/tasks", 
+        response_model = list[TaskResponse]
+        )
 def get_tasks_api():
     return tasks
 
@@ -127,7 +133,10 @@ def api_stats():
         "Uncompleted": total - completed
     }
 
-@app.get("/api/tasks/{task_id}")
+@app.get(
+        "/api/tasks/{task_id}", 
+        response_model = TaskResponse
+        )
 def api_task_by_id(task_id: int):
     for task in tasks:
         if task["id"] == task_id:
@@ -137,6 +146,23 @@ def api_task_by_id(task_id: int):
         status_code = status.HTTP_404_NOT_FOUND,
         detail = "Task not found"
     )
+
+@app.post(
+        "/api/tasks", 
+        response_model = TaskResponse,
+        status_code = status.HTTP_201_CREATED
+        )
+def create_task_api(task: TaskCreate):
+    new_id = max(t["id"] for t in tasks) + 1 if tasks else 1
+    new_task = {
+        "id": new_id,
+        "title": task.title,
+        "description": task.description,
+        "done": task.done
+    }
+    tasks.append(new_task)
+
+    return new_task
 
 @app.exception_handler(StarletteHTTPException)
 def http_exception_handler(
@@ -188,3 +214,4 @@ def validation_exception_handler(
                 "status_code": 422
             }
         )
+
