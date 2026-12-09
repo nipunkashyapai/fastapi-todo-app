@@ -829,3 +829,345 @@ input:focus-visible {
         animation-duration: 0.01ms !important;
     }
 }
+
+
+/* =========================================
+   SINGLE TASK PAGE
+========================================= */
+
+.single-task-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Page heading */
+
+.single-task-heading {
+    margin-bottom: 30px;
+}
+
+.single-task-heading h2 {
+    margin: 8px 0;
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.single-task-heading p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.page-label {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Main task card */
+
+.single-task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+/* Card top section */
+
+.single-task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.task-id {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+/* Status badges */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.done {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.status-badge.pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+/* Task content */
+
+.single-task-content {
+    padding: 30px 0;
+}
+
+.single-task-content h3 {
+    margin: 0 0 15px;
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.task-message {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Card footer */
+
+.single-task-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.back-button:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .single-task-page {
+        padding: 15px;
+    }
+
+    .single-task-card {
+        padding: 20px;
+    }
+
+    .single-task-heading h2 {
+        font-size: 1.5rem;
+    }
+
+    .single-task-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .single-task-top {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================
+   HEADER LOGO
+========================================= */
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.app-header h1 a {
+    color: var(--primary);
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.app-header h1 a:hover {
+    color: var(--primary-dark);
+}
+
+.app-header h1 a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+/* Responsive logo */
+
+@media (max-width: 600px) {
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* =========================================
+   ERROR PAGE
+========================================= */
+
+.error-page {
+    min-height: 65vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Error card */
+
+.error-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 35px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+/* Error icon */
+
+.error-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+/* Error label */
+
+.error-label {
+    color: #dc2626;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Status code */
+
+.error-card h2 {
+    margin: 12px 0 0;
+    color: var(--primary);
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -3px;
+}
+
+/* Error heading */
+
+.error-card h3 {
+    margin: 12px 0;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Error message */
+
+.error-message {
+    max-width: 380px;
+    margin: 12px auto 25px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Home button */
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.error-home-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.error-home-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.error-home-button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* Footer text */
+
+.error-footer {
+    margin: 25px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .error-card {
+        padding: 35px 20px;
+    }
+
+    .error-card h2 {
+        font-size: 4rem;
+    }
+
+    .error-card h3 {
+        font-size: 1.25rem;
+    }
+}

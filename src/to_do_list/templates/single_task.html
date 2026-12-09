@@ -1,0 +1,51 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="single-task-page">
+
+    <!-- Page heading -->
+    <div class="single-task-heading">
+        <span class="page-label">TASK DETAILS</span>
+        <h2>Your Task</h2>
+        <p>Here's everything you need to know about this task.</p>
+    </div>
+
+    <!-- Task card -->
+    <article class="single-task-card">
+
+        <div class="single-task-top">
+            <span class="task-id">TASK #{{ task["id"] }}</span>
+
+            {% if task["done"] %}
+                <span class="status-badge done">
+                    <span aria-hidden="true">✓</span>
+                    Completed
+                </span>
+            {% else %}
+                <span class="status-badge pending">
+                    <span aria-hidden="true">○</span>
+                    Pending
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="single-task-content">
+            <h3>{{ task["title"] }}</h3>
+
+                <p class="task-message">{{ task["description"] }}</p>
+        </div>
+
+        <div class="single-task-footer">
+            <a href="/tasks" class="back-button">
+                <span aria-hidden="true">←</span>
+                Back to All Tasks
+            </a>
+        </div>
+
+    </article>
+
+</section>
+
+{% endblock content %}

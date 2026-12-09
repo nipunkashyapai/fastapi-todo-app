@@ -1,9 +1,14 @@
 from fastapi import (
     FastAPI,
     Request,
+    HTTPException,
+    status
     )
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 tasks:list[dict] = [
     {
@@ -77,6 +82,32 @@ def get_about(request: Request):
         }
     )
 
+@app.get(
+        "/tasks/{task_id}",
+        include_in_schema = False,
+        name = "single_task"
+        )
+def get_task(
+    request: Request,
+    task_id: int
+    ):
+    for task in tasks:
+        if (task["id"] == task_id):
+            title = task["title"][:50]
+            return templates.TemplateResponse(
+                request = request,
+                name = "single_task.html",
+                context = {
+                    "task": task,
+                    "title": title
+                }
+            )
+
+    raise HTTPException(
+        status_code = status.HTTP_404_NOT_FOUND,
+        detail = "Task not found"
+    )
+
 ### API routes
 @app.get("/api/tasks")
 def get_tasks_api():
@@ -95,3 +126,65 @@ def api_stats():
         "Completed": completed,
         "Uncompleted": total - completed
     }
+
+@app.get("/api/tasks/{task_id}")
+def api_task_by_id(task_id: int):
+    for task in tasks:
+        if task["id"] == task_id:
+            return task
+
+    raise HTTPException(
+        status_code = status.HTTP_404_NOT_FOUND,
+        detail = "Task not found"
+    )
+
+@app.exception_handler(StarletteHTTPException)
+def http_exception_handler(
+    request: Request, 
+    exception: StarletteHTTPException
+    ):
+    message = (exception.detail if exception.detail else "An error occured. Please check your request again.")
+
+    if request.url.path.startswith("/api"):
+        return JSONResponse(
+            status_code = status.HTTP_400_BAD_REQUEST,
+            content = {
+                "detail": message
+            }
+        )
+
+    else:
+        return templates.TemplateResponse(
+            request = request,
+            name = "error.html",
+            context = {
+                "title": exception.status_code,
+                "message": message,
+                "status_code": exception.status_code
+            },
+            status_code = exception.status_code
+        )
+
+@app.exception_handler(RequestValidationError)
+def validation_exception_handler(
+    request: Request,
+    exception: RequestValidationError
+    ):
+    if request.url.path.startswith("/api"):
+        return JSONResponse(
+            content = {
+                "detail": exception.errors()
+            },
+            status_code = status.HTTP_422_UNPROCESSABLE_CONTENT
+        )
+
+    else:
+        return templates.TemplateResponse(
+            request = request,
+            name = "error.html",
+            context = {
+                "title": exception.errors(),
+                "message": "Invalid request. Please check input and try again",
+                "status_code": 422
+            }
+        )

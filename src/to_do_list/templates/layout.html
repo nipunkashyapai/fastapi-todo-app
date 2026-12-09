@@ -7,6 +7,8 @@
     <meta name="description" content="This is a todo list app made using FastAPI">
     <meta name="author" content="Nipun Kashyap">
     <link rel="stylesheet" href="{{ url_for('static', path = '/css/main.css') }}">
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', path='/pictures/logo.png') }}">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +35,7 @@
         <div class="logo">
             <img src=" {{ url_for('static', path = '/pictures/logo.png') }} " alt="TaskFlow logo" height="120px"
                 width="120px">
-            <h1>TaskFlow</h1>
+            <h1><a href="{{ url_for('home') }}">TaskFlow</a> </h1>
         </div>
 
         <form role="search">
@@ -53,7 +55,7 @@
 
             <ul>
                 <li><a href="#">Dashboard</a></li>
-                <li><a href="#">All Tasks</a></li>
+                <li><a href=" {{ url_for('tasks') }} ">All Tasks</a></li>
                 <li><a href="#">Today</a></li>
                 <li><a href="#">Upcoming</a></li>
                 <li><a href="#">Completed</a></li>

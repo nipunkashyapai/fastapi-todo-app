@@ -41,7 +41,7 @@
                                 {{ 'completed-indicator' if task['done'] else 'pending-indicator' }}">
                             </span>
 
-                            <a href="#" class="task-title">
+                            <a href="{{ url_for('single_task', task_id = task['id']) }}" class="task-title">
                                 {{ task["title"] }}
                             </a>
                         </div>
