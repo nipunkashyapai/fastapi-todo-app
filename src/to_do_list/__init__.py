@@ -1,8 +1,9 @@
 from fastapi import (
     FastAPI,
-    Request
+    Request,
     )
 from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 
 tasks:list[dict] = [
     {
@@ -33,6 +34,12 @@ tasks:list[dict] = [
 
 app = FastAPI()
 
+app.mount(
+    "/static",
+    StaticFiles(directory = "static"),
+    name = "static"
+    )
+
 templates = Jinja2Templates(directory = "templates")
 
 ### HTML routes
@@ -53,6 +60,20 @@ def get_home(request: Request):
         context = {
             "tasks": tasks,
             "title": "home"
+        }
+    )
+
+@app.get(
+        "/about",
+        include_in_schema = False,
+        name = "about"
+        )
+def get_about(request: Request):
+    return templates.TemplateResponse(
+        request = request,
+        name = "about.html",
+        context = {
+            "title" : "About"
         }
     )
 

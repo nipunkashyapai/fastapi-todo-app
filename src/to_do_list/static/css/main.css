@@ -1,0 +1,831 @@
+
+/* =========================================
+   1. CSS VARIABLES & RESET
+========================================= */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #eef2ff;
+
+    --background: #f8fafc;
+    --surface: #ffffff;
+
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+
+    --border: #e2e8f0;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+
+    --sidebar-width: 250px;
+    --header-height: 85px;
+
+    --radius: 12px;
+    --font-primary: 'Inter', sans-serif;
+}
+
+/* Universal reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.app-header {
+    min-height: var(--header-height);
+    background-color: var(--surface);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.8px;
+}
+
+/* Search */
+
+.app-header form {
+    width: min(400px, 35%);
+}
+
+.app-header input[type="search"] {
+    width: 100%;
+    padding: 12px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background-color: var(--background);
+
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.app-header input[type="search"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* Header buttons */
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-actions button {
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 9px;
+
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.user-actions button:hover {
+    background-color: #e0e7ff;
+}
+
+
+/* =========================================
+   3. APPLICATION CONTAINER
+========================================= */
+
+.app-container {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+
+    flex: 1;
+    min-height: 0;
+}
+
+
+/* =========================================
+   4. SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar {
+    background-color: var(--surface);
+
+    padding: 30px 18px;
+
+    border-right: 1px solid var(--border);
+}
+
+.sidebar ul {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar li a {
+    display: block;
+
+    padding: 13px 16px;
+
+    text-decoration: none;
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    font-weight: 500;
+
+    border-radius: 9px;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar li a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.sidebar li a.active {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   5. MAIN CONTENT
+========================================= */
+
+#main-content {
+    min-width: 0;
+    padding: 35px;
+    width: 100%;
+}
+
+#main-content h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+#main-content h2 {
+    font-size: 21px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+#main-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   6. GENERAL BUTTONS & FOCUS
+========================================= */
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   7. FOOTER
+========================================= */
+
+.app-footer {
+    background-color: var(--surface);
+
+    border-top: 1px solid var(--border);
+
+    padding: 22px 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-footer p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.app-footer nav {
+    display: flex;
+    gap: 22px;
+}
+
+.app-footer a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+
+    transition: color 0.2s;
+}
+
+.app-footer a:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   8. TASK LIST PAGE
+========================================= */
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 30px auto;
+    max-width: 850px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-list li {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px 20px;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.task-list li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.task a {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.task a:hover {
+    color: var(--primary);
+}
+
+/* Task status badges */
+
+.done,
+.pending {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.done {
+    color: #15803d;
+    background-color: #dcfce7;
+}
+
+.pending {
+    color: #b45309;
+    background-color: #fef3c7;
+}
+
+
+/* =========================================
+   9. ABOUT PAGE
+========================================= */
+
+.about-page {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+/* Heading */
+
+.about-heading {
+    margin-bottom: 35px;
+}
+
+.about-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.about-heading h2 {
+    color: var(--text-primary);
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.about-heading p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* Information cards */
+
+.about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px 28px;
+    margin-bottom: 20px;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.about-card h3 {
+    color: var(--text-primary);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Technology stack */
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.tech-item {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Closing section */
+
+.about-footer {
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 25px;
+}
+
+.about-footer h3 {
+    color: var(--text-primary);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.about-footer p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   10. HOME PAGE
+========================================= */
+
+.home-page {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+/* Page heading */
+
+.home-heading {
+    margin-bottom: 40px;
+}
+
+.page-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-heading h2 {
+    color: var(--text-primary);
+    font-size: 30px;
+    margin: 12px 0 8px;
+}
+
+.home-heading p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Task overview */
+
+.task-overview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.task-overview h3 {
+    color: var(--text-primary);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.task-overview p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.task-count {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Home page task list */
+
+.home-page .task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Individual task card */
+
+.home-page .task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.home-page .task-card:hover {
+    transform: translateY(-3px);
+    border-color: #c7d2fe;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* Task title and indicator */
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.task-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.completed-indicator {
+    background-color: #22c55e;
+}
+
+.pending-indicator {
+    background-color: #f59e0b;
+}
+
+.home-page .task-title {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+.home-page .task-title:hover {
+    color: var(--primary);
+}
+
+/* Home page status badges */
+
+.home-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.home-page .status-badge.done {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.home-page .status-badge.pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+/* Empty state */
+
+.empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+
+    text-align: center;
+    padding: 65px 25px;
+    margin-top: 25px;
+}
+
+.empty-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    color: var(--text-primary);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    :root {
+        --sidebar-width: 200px;
+    }
+
+    .app-header {
+        padding: 0 20px;
+    }
+
+    #main-content {
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .app-header {
+        height: auto;
+        min-height: var(--header-height);
+
+        flex-wrap: wrap;
+        gap: 15px;
+
+        padding: 15px 18px;
+    }
+
+    .logo h1 {
+        font-size: 21px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .app-header form {
+        order: 3;
+        width: 100%;
+    }
+
+    .user-actions button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+
+        overflow-x: auto;
+    }
+
+    .sidebar ul {
+        flex-direction: row;
+        gap: 5px;
+        min-width: max-content;
+    }
+
+    .sidebar li a {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    #main-content {
+        padding: 22px 16px;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 15px;
+    }
+
+    .app-footer nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Task list */
+
+    .task-list {
+        margin: 20px 10px;
+        gap: 12px;
+    }
+
+    .task-list li {
+        padding: 5px 14px;
+    }
+
+    .task a {
+        font-size: 14px;
+    }
+
+    /* About page */
+
+    .about-page {
+        padding: 0 15px;
+        margin: 25px auto;
+    }
+
+    .about-heading h2 {
+        font-size: 26px;
+    }
+
+    .about-card {
+        padding: 20px;
+    }
+
+    /* Home page */
+
+    .home-page {
+        padding: 0 15px;
+        margin: 25px auto;
+    }
+
+    .home-heading h2 {
+        font-size: 25px;
+    }
+
+    .home-page .task-card {
+        padding: 15px;
+    }
+
+    .home-page .task-title {
+        font-size: 14px;
+    }
+
+    .home-page .status-badge {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+
+    .empty-state {
+        padding: 45px 18px;
+    }
+}
+
+
+/* =========================================
+   12. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
