@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ title }} | TaskFlow{% endblock title %}
+
+{% block content %}
+
+<section class="user-tasks-page">
+
+    <!-- Page heading -->
+    <header class="user-tasks-heading">
+        <span class="page-label">USER WORKSPACE</span>
+        <h2>User Tasks</h2>
+        <p>Explore all the tasks associated with this user.</p>
+    </header>
+
+    <!-- User information -->
+    <section class="user-info-card" aria-label="User information">
+
+        <div class="user-avatar" aria-hidden="true">
+            {{ user.username[0]|upper }}
+        </div>
+
+        <div class="user-details">
+            <h3>{{ user.username }}</h3>
+            <p>{{ user.email }}</p>
+            <span class="user-id">USER #{{ user.id }}</span>
+        </div>
+
+    </section>
+
+    <!-- Tasks section -->
+    <section class="user-task-section">
+
+        <div class="user-task-heading">
+            <div>
+                <h3>Tasks</h3>
+                <p>Tasks created by {{ user.username }}.</p>
+            </div>
+
+            <span class="task-count">
+                {{ tasks|length }}
+                {{ "Task" if tasks|length == 1 else "Tasks" }}
+            </span>
+        </div>
+
+        {% if tasks %}
+
+        <ul class="user-task-list">
+
+            {% for task in tasks %}
+
+            <li class="user-task-card">
+
+                <div class="user-task-info">
+                    <span
+                        class="task-indicator {{ 'completed-indicator' if task.done else 'pending-indicator' }}"></span>
+
+                    <a href="{{ url_for('single_task', task_id=task.id) }}" class="user-task-title">
+                        {{ task.title }}
+                    </a>
+                </div>
+
+                {% if task.done %}
+                <span class="status-badge done">
+                    <span aria-hidden="true">✓</span>
+                    Done
+                </span>
+                {% else %}
+                <span class="status-badge pending">
+                    <span aria-hidden="true">○</span>
+                    Pending
+                </span>
+                {% endif %}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <div class="user-empty-state">
+            <div class="empty-icon" aria-hidden="true">📝</div>
+            <h3>No tasks yet!</h3>
+            <p>{{ user.username }} hasn't created any tasks yet.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Back navigation -->
+    <div class="user-tasks-footer">
+        <a href="{{ url_for('home') }}" class="back-button">
+            <span aria-hidden="true">←</span>
+            Back to Home
+        </a>
+    </div>
+
+</section>
+
+{% endblock content %}

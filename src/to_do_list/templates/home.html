@@ -42,11 +42,11 @@
                             </span>
 
                             <a href="{{ url_for('single_task', task_id = task['id']) }}" class="task-title">
-                                {{ task["title"] }}
+                                {{ task.title }}
                             </a>
                         </div>
 
-                        {% if task["done"] %}
+                        {% if task.done %}
                             <span class="status-badge done">
                                 <span aria-hidden="true">✓</span>
                                 Done

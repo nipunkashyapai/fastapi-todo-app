@@ -16,9 +16,9 @@
     <article class="single-task-card">
 
         <div class="single-task-top">
-            <span class="task-id">TASK #{{ task["id"] }}</span>
+            <span class="task-id">TASK #{{ task.id }}</span>
 
-            {% if task["done"] %}
+            {% if task.done %}
                 <span class="status-badge done">
                     <span aria-hidden="true">✓</span>
                     Completed
@@ -32,9 +32,9 @@
         </div>
 
         <div class="single-task-content">
-            <h3>{{ task["title"] }}</h3>
+            <h3>{{ task.title }}</h3>
 
-                <p class="task-message">{{ task["description"] }}</p>
+                <p class="task-message">{{ task.description }}</p>
         </div>
 
         <div class="single-task-footer">
