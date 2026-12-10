@@ -35,7 +35,10 @@ class User(Base):
         nullable = False
     )
 
-    tasks: Mapped[list[Task]] = relationship(back_populates = "user")
+    tasks: Mapped[list[Task]] = relationship(
+        back_populates = "user",
+        cascade = "all, delete-orphan"
+        )
 
 
 class Task(Base):

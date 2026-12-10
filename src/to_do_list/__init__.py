@@ -10,12 +10,21 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from to_do_list.schema import TaskResponse, TaskCreate, UserResponse, UserCreate
+from to_do_list.schema import (
+    TaskResponse, 
+    TaskCreate, 
+    UserResponse, 
+    UserCreate, 
+    TaskUpdatePUT, 
+    TaskUpdatePATCH,
+    UserUpdate
+    )
 from typing import Annotated
 from to_do_list import models
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from to_do_list.database import Base, engine, get_db
+from to_do_list.utils import get_task_or_404, get_user_or_404
 
 Base.metadata.create_all(bind = engine)
 
@@ -80,44 +89,29 @@ def get_task_by_id(
     task_id: int,
     db: Annotated[Session, Depends(get_db)]
     ):
-    result = db.execute(select(models.Task).where(models.Task.id == task_id))
-    task = result.scalars().first()
-
-    if task:
-        title = task.title[:50]
-        return templates.TemplateResponse(
-            request = request,
-            name = "single_task.html",
-            context = {
-                "task": task,
-                "title": title
-                }
-            )          
-
-    raise HTTPException(
-        status_code = status.HTTP_404_NOT_FOUND,
-        detail = "Task not found"
-    )
+    task = get_task_or_404(db, task_id)
+    title = task.title[:50]
+    return templates.TemplateResponse(
+        request = request,
+        name = "single_task.html",
+        context = {
+            "task": task,
+            "title": title
+            }
+        )          
 
 @app.get(
         "/users/{user_id}/tasks",
         include_in_schema = False,
         name = "user_tasks"
         )
-def get_user_post(
+def get_user_task(
     request: Request,
     user_id: int,
     db: Annotated[Session, Depends(get_db)]
     ):
-    result = db.execute(
-        select(models.User).where(models.User.id == user_id)
-    )
-    user_exists = result.scalars().first()
-    if not user_exists:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found"
-        )
+
+    user = get_user_or_404(db, user_id)
 
     result = db.execute(select(models.Task).where(models.Task.user_id == user_id))
     tasks = result.scalars().all()
@@ -126,7 +120,7 @@ def get_user_post(
         name = "user_post.html",
         context = {
             "title": f"tasks by {user_id}",
-            "user": user_exists,
+            "user": user,
             "tasks": tasks
         }
     )
@@ -134,6 +128,8 @@ def get_user_post(
 
 
 ### API routes
+
+### User Related APIs
 @app.post(
         "/api/users",
         response_model = UserResponse,
@@ -182,18 +178,67 @@ def get_user_by_id_api(
     user_id: int,
     db: Annotated[Session, Depends(get_db)]
     ):
-    result = db.execute(select(models.User).where(models.User.id == user_id))
-    user = result.scalars().first()
+    return get_user_or_404(db, user_id)
 
-    if user:
-        return user
-
-    else:
-        raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail = "user not found"
+@app.patch(
+        "/api/users/{user_id}",
+        response_model = UserResponse
+        )
+def update_user_api(
+    user_id: int,
+    user_data: UserUpdate,
+    db: Annotated[Session, Depends(get_db)]
+    ):
+    user = get_user_or_404(db, user_id)
+    user_update = user_data.model_dump(
+        exclude_unset = True,
+        exclude_none = True
         )
 
+    if user_update.username and user_update.username != user.username:
+        result = db.execute(select(models.User).where(models.User.username == user_update.username))
+        username = result.scalars().first()
+
+        if not username:
+            raise HTTPException(
+                status_code = status.HTTP_400_BAD_REQUEST,
+                detail = "Username already taken"
+            )
+
+    if user_update.email and user_update.email != user.email:
+        result = db.execute(select(models.User).where(models.User.email == user_update.email))
+        email = result.scalars().first()
+    
+        if not email:
+            raise HTTPException(
+                status_code = status.HTTP_400_BAD_REQUEST,
+                detail = "Username already taken"
+            )
+
+
+    for field, value in user_update.items():
+        setattr(user, field, value)
+
+    db.commit()
+    db.refresh(user)
+
+    return user
+
+
+@app.delete(
+        "/api/users/{user_id}",
+        status_code = status.HTTP_204_NO_CONTENT
+        )
+def delete_user_api(
+    user_id: int,
+    db: Annotated[Session, Depends(get_db)]
+    ):
+    user = get_user_or_404(db, user_id)
+
+    db.delete(user)
+    db.commit()
+
+### Task Related APIs
 
 @app.get(
         "/api/tasks", 
@@ -230,15 +275,7 @@ def api_task_by_id(
     task_id: int,
     db: Annotated[Session, Depends(get_db)]
     ):
-    result = db.execute(select(models.Task).where(models.Task.id == task_id))
-    task = result.scalars().first()
-    if task:
-        return task
-
-    raise HTTPException(
-        status_code = status.HTTP_404_NOT_FOUND,
-        detail = "Task not found"
-    )
+    return get_task_or_404(db, task_id)
 
 @app.post(
         "/api/tasks", 
@@ -250,28 +287,20 @@ def create_task_api(
     db: Annotated[Session, Depends(get_db)]
     ):
 
-    result = db.execute(select(models.User).where(models.User.id == task.user_id))
-    user_exists = result.scalars().first()
+    get_user_or_404(db, task.user_id)
 
-    if user_exists:
-        new_task = models.Task(
-            title = task.title,
-            description = task.description,
-            done = task.done,
-            user_id = task.user_id
-        )
+    new_task = models.Task(
+        title = task.title,
+        description = task.description,
+        done = task.done,
+        user_id = task.user_id
+    )
 
-        db.add(new_task)
-        db.commit()
-        db.refresh(new_task)
+    db.add(new_task)
+    db.commit()
+    db.refresh(new_task)
 
-        return new_task
-
-    else:
-        raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail = f"no user found with id: {task.user_id}"
-        )
+    return new_task
 
 @app.get(
         "/api/users/{user_id}/tasks",
@@ -281,19 +310,66 @@ def get_user_task_api(
     user_id: int,
     db: Annotated[Session, Depends(get_db)]
     ):
-    result = db.execute(
-        select(models.User).where(models.User.id == user_id)
-    )
-    user_exists = result.scalars().first()
-    if not user_exists:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found"
-        )
+
+    get_user_or_404(db, user_id)
 
     result = db.execute(select(models.Task).where(models.Task.user_id == user_id))
     tasks = result.scalars().all()
     return tasks
+
+@app.put(
+        "/api/tasks/{task_id}", 
+        response_model = TaskResponse
+        )
+def update_task_full_api(
+    task_id: int,
+    task_data: TaskUpdatePUT,
+    db: Annotated[Session, Depends(get_db)]
+    ):
+    task = get_task_or_404(db, task_id)
+    task.title = task_data.title
+    task.description = task_data.description
+    task.done = task_data.done
+
+    db.commit()
+    db.refresh(task)
+
+    return task
+
+@app.patch(
+        "/api/tasks/{task_id}",
+        response_model = TaskResponse
+        )
+def update_task_partially_api(
+    task_id: int,
+    task_data: TaskUpdatePATCH,
+    db: Annotated[Session, Depends(get_db)]
+    ):
+    task = get_task_or_404(db, task_id)
+
+    task_update = task_data.model_dump(
+        exclude_unset = True,
+        exclude_none = True
+        )
+    for field, value in task_update.items():
+        setattr(task, field, value)
+
+    db.commit()
+    db.refresh(task)
+
+    return task
+
+@app.delete(
+        "/api/tasks/{task_id}", 
+        status_code = status.HTTP_204_NO_CONTENT
+        )
+def delete_task_api(
+    db: Annotated[Session, Depends(get_db)],
+    task_id: int
+):
+    task = get_task_or_404(db, task_id)
+    db.delete(task)
+    db.commit()
 
 @app.exception_handler(StarletteHTTPException)
 def http_exception_handler(

@@ -25,6 +25,9 @@ class UserResponse(UserBase):
 
     id: int
 
+class UserUpdate(UserBase):
+    pass
+
 
 class TaskBase(BaseModel):
     model_config = ConfigDict(
@@ -36,7 +39,7 @@ class TaskBase(BaseModel):
         max_length = 100
     )
     description: str = Field(min_length = 1)
-    done: bool = False
+    done: bool = Field(default = False)
 
 
 class TaskCreate(TaskBase):
@@ -51,3 +54,18 @@ class TaskResponse(TaskBase):
     user_id: int
     date_created: datetime
     user: UserResponse
+
+class TaskUpdatePUT(TaskBase):
+    pass
+
+class TaskUpdatePATCH(TaskBase):
+    title: str|None = Field(
+            default = None,
+            min_length = 1, 
+            max_length = 100
+            )
+    description: str|None = Field(
+        default = None,
+        min_length = 1
+        )
+    done: bool|None = Field(default = None)
