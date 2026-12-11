@@ -25,8 +25,22 @@ class UserResponse(UserBase):
 
     id: int
 
-class UserUpdate(UserBase):
-    pass
+class UserUpdate(BaseModel):
+    model_config = ConfigDict(
+        from_attributes = True,
+        str_strip_whitespace = True
+    )
+
+    username: str | None = Field(
+        default = None,
+        min_length = 1,
+        max_length = 50
+        )
+    
+    email: EmailStr | None = Field(
+        default = None,
+        max_length = 100
+    )
 
 
 class TaskBase(BaseModel):

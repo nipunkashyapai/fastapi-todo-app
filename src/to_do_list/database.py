@@ -1,14 +1,18 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.ext.asyncio import (
+    AsyncSession, 
+    async_sessionmaker, 
+    create_async_engine
+    )
+from sqlalchemy.orm import DeclarativeBase
 
-DATABASE_URL ="sqlite:///./list.db"
+DATABASE_URL ="sqlite+aiosqlite:///./list.db"
 
-engine = create_engine(
+engine = create_async_engine(
     url = DATABASE_URL,
-    connect_args = {"check_same_thread" : False}
+    echo = True
 )
 
-SessionLocal = sessionmaker(
+AsyncSessionLocal = async_sessionmaker(
     autoflush = False,
     expire_on_commit = False,
     bind = engine
@@ -17,6 +21,6 @@ SessionLocal = sessionmaker(
 class Base(DeclarativeBase):
     pass
 
-def get_db():
-    with SessionLocal() as db:
-        yield db
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        yield session
