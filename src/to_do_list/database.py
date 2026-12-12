@@ -1,15 +1,17 @@
-from sqlalchemy.ext.asyncio import (
-    AsyncSession, 
+from sqlalchemy.ext.asyncio import ( 
     async_sessionmaker, 
     create_async_engine
     )
 from sqlalchemy.orm import DeclarativeBase
+from pathlib import Path
 
-DATABASE_URL ="sqlite+aiosqlite:///./list.db"
+BASE_DIR = Path(__file__).resolve().parent
+
+DATABASE_URL = f"sqlite+aiosqlite:///{ BASE_DIR / 'list.db'}"
 
 engine = create_async_engine(
     url = DATABASE_URL,
-    echo = True
+    echo = True # turn it off during production
 )
 
 AsyncSessionLocal = async_sessionmaker(
