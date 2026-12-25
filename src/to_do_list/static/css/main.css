@@ -1469,3 +1469,462 @@ input:focus-visible {
         align-items: flex-start;
     }
 }
+
+/* =========================================
+   TASKFLOW DIALOGS, FORMS & DYNAMIC TASKS
+========================================= */
+
+/* Native dialogs */
+
+.app-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-width: 520px;
+    max-height: min(85vh, 760px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.app-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(2px);
+}
+
+.app-dialog[open] {
+    animation: dialog-enter 0.18s ease-out;
+}
+
+@keyframes dialog-enter {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.app-dialog-small {
+    max-width: 430px;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dialog-header h2 {
+    margin: 0 0 7px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.dialog-description {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.dialog-close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dialog-close:hover {
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+.app-dialog form {
+    width: 100%;
+}
+
+.dialog-body {
+    display: grid;
+    gap: 18px;
+    padding: 22px 24px;
+}
+
+.form-group {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.form-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 24px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease,
+                border-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--background);
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* Success and error message dialogs */
+
+#success-dialog .dialog-header,
+#error-dialog .dialog-header {
+    border-bottom: 0;
+}
+
+#success-dialog .dialog-body,
+#error-dialog .dialog-body {
+    padding-top: 0;
+}
+
+#success-message,
+#error-message {
+    overflow-wrap: anywhere;
+}
+
+/* Dynamically generated home-page task cards */
+
+.home-page .task-card {
+    min-width: 0;
+}
+
+.home-page .task-info {
+    flex: 1 1 240px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.task-done-checkbox {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.home-page .task-description {
+    flex-basis: 100%;
+    margin: 3px 0 0 30px;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+    flex: 0 0 auto;
+}
+
+.task-actions button {
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease,
+                color 0.18s ease;
+}
+
+.task-actions button:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.task-actions button[data-task-action="delete"]:hover {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.home-page .task-card.completed .task-title {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+/* Keep the HTML hidden attribute authoritative. */
+
+.empty-state[hidden] {
+    display: none !important;
+}
+
+/* General overflow and focus safety */
+
+.app-dialog,
+.app-dialog * {
+    overflow-wrap: break-word;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(99, 102, 241,  0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   FINAL RESPONSIVE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 900px) {
+    .app-header {
+        gap: 18px;
+    }
+
+    .app-header form {
+        width: min(340px, 32%);
+    }
+
+    .home-page .task-card {
+        gap: 12px;
+    }
+
+    .task-actions {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-header {
+        align-items: center;
+    }
+
+    .app-header form {
+        width: 100%;
+    }
+
+    .user-actions {
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .user-actions button {
+        padding: 9px 10px;
+    }
+
+    .task-overview,
+    .user-task-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .home-page .task-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .home-page .task-info {
+        flex: 1 1 100%;
+    }
+
+    .home-page .task-description {
+        margin-left: 30px;
+    }
+
+    .home-page .status-badge {
+        margin-left: 30px;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .task-actions button {
+        flex: 1 1 70px;
+        min-height: 38px;
+    }
+
+    .app-dialog {
+        width: calc(100% - 24px);
+        max-height: 88vh;
+        border-radius: 13px;
+    }
+
+    .dialog-header {
+        padding: 18px 18px;
+    }
+
+    .dialog-body {
+        padding: 18px;
+    }
+
+    .dialog-actions {
+        padding: 14px 18px 18px;
+    }
+
+    .dialog-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .user-info-card {
+        align-items: flex-start;
+    }
+
+    .user-task-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo {
+        gap: 8px;
+    }
+
+    .logo h1,
+    .app-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .user-actions {
+        width: 100%;
+    }
+
+    .user-actions button {
+        flex: 1 1 auto;
+    }
+
+    #main-content {
+        padding: 18px 12px;
+    }
+
+    .home-page,
+    .about-page,
+    .single-task-page,
+    .user-tasks-page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .dialog-actions .btn {
+        width: 100%;
+    }
+
+    .error-card {
+        padding: 30px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-dialog[open] {
+        animation: none;
+    }
+}

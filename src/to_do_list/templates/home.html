@@ -9,76 +9,158 @@
 
     <!-- Page heading -->
     <header class="home-heading">
+
         <div>
+
             <span class="page-label">YOUR WORKSPACE</span>
+
             <h2>Welcome to TaskFlow</h2>
-            <p>Keep track of your tasks and make every day productive.</p>
+
+            <p>
+                Keep track of your tasks and make every day productive.
+            </p>
+
         </div>
+
     </header>
 
-    {% if tasks %}
 
-        <!-- Task overview -->
-        <section class="task-overview">
-            <div>
-                <h3>Your Tasks</h3>
-                <p>Here is what you have on your list.</p>
-            </div>
+    <!-- Task overview -->
+    <section class="task-overview">
 
-            <span class="task-count">
-                {{ tasks|length }} 
-                {{ "Task" if tasks|length == 1 else "Tasks" }}
-            </span>
-        </section>
+        <div>
 
-        <!-- Task list -->
-        <section aria-label="Your task list">
-            <ul class="task-list">
+            <h3>Your Tasks</h3>
 
-                {% for task in tasks %}
-                    <li class="task-card">
+            <p>Here is what you have on your list.</p>
 
-                        <div class="task-info">
-                            <span class="task-indicator
-                                {{ 'completed-indicator' if task['done'] else 'pending-indicator' }}">
-                            </span>
+        </div>
 
-                            <a href="{{ url_for('single_task', task_id = task['id']) }}" class="task-title">
-                                {{ task.title }}
-                            </a>
-                        </div>
+        <span class="task-count" id="task-count">
 
-                        {% if task.done %}
-                            <span class="status-badge done">
-                                <span aria-hidden="true">✓</span>
-                                Done
-                            </span>
-                        {% else %}
-                            <span class="status-badge pending">
-                                <span aria-hidden="true">○</span>
-                                Pending
-                            </span>
-                        {% endif %}
+            {{ tasks|length }}
+            {{ "Task" if tasks|length == 1 else "Tasks" }}
 
-                    </li>
-                {% endfor %}
+        </span>
 
-            </ul>
-        </section>
+    </section>
 
-    {% else %}
 
-        <!-- Empty state -->
-        <section class="empty-state">
-            <div class="empty-icon" aria-hidden="true">📝</div>
-            <h3>No tasks yet!</h3>
-            <p>
-                Looks like your task list is empty.
-                Once you add some tasks, they'll appear here.
-            </p>
-        </section>
+    <!-- Task list -->
+    <section aria-label="Your task list">
 
-    {% endif %}
+        <ul class="task-list" id="task-list">
+
+            {% for task in tasks %}
+
+                <li class="task-card {{ 'completed' if task.done else '' }}"
+                    data-task-id="{{ task.id }}">
+
+                    <!-- Task information -->
+                    <div class="task-info">
+
+                        <input type="checkbox"
+                               class="task-done-checkbox"
+                               {% if task.done %}checked{% endif %}
+                               aria-label="Mark task as completed">
+
+
+                        <span class="task-indicator
+                            {{ 'completed-indicator' if task.done else 'pending-indicator' }}">
+                        </span>
+
+
+                        <a href="{{ url_for('single_task', task_id=task.id) }}"
+                           class="task-title">
+
+                            {{ task.title }}
+
+                        </a>
+
+
+                        <p class="task-description">
+                            {{ task.description or "" }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Task status -->
+                    {% if task.done %}
+
+                        <span class="status-badge done">
+
+                            <span aria-hidden="true">✓</span>
+                            Done
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge pending">
+
+                            <span aria-hidden="true">○</span>
+                            Pending
+
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- Task actions -->
+                    <div class="task-actions">
+
+                        <button type="button"
+                                data-task-action="view">
+
+                            View
+
+                        </button>
+
+
+                        <button type="button"
+                                data-task-action="edit">
+
+                            Edit
+
+                        </button>
+
+
+                        <button type="button"
+                                data-task-action="delete">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+
+    <!-- Empty state -->
+    <section class="empty-state"
+             id="empty-state"
+             {% if tasks %}hidden{% endif %}>
+
+        <div class="empty-icon" aria-hidden="true">
+            📝
+        </div>
+
+        <h3>No tasks yet!</h3>
+
+        <p>
+            Looks like your task list is empty.
+            Once you add some tasks, they'll appear here.
+        </p>
+
+    </section>
 
 </section>
 

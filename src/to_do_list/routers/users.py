@@ -155,3 +155,20 @@ async def get_user_task_api(
         )
     tasks = result.scalars().all()
     return tasks
+
+## get all users api
+@router.get(
+    "",
+    response_model = list[UserResponse]
+    )
+async def get_all_users_api(db: Annotated[AsyncSession, Depends(get_db)]):
+    result = await db.execute(select(models.User).options(selectinload(models.User.tasks)))
+    users = result.scalars().all()
+
+    if not users:
+        raise HTTPException(
+            status_code = status.HTTP_404_NOT_FOUND,
+            detail = "No Users found"
+        )
+
+    return users

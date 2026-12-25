@@ -11,25 +11,36 @@
 
     <title>{% block title %}TaskFlow{% endblock title %}</title>
 
+    <!-- Favicon -->
     <link rel="icon" type="image/png"
           href="{{ url_for('static', path='/pictures/logo.png') }}">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
     <!-- Main stylesheet -->
     <link rel="stylesheet"
           href="{{ url_for('static', path='/css/main.css') }}">
+
+    {% block head %}
+    {% endblock head %}
+
 </head>
 
 <body>
 
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
     <header class="app-header">
 
         <div class="logo">
+
             <img src="{{ url_for('static', path='/pictures/logo.png') }}"
                  alt="TaskFlow logo"
                  height="120"
@@ -38,51 +49,674 @@
             <h1>
                 <a href="{{ url_for('home') }}">TaskFlow</a>
             </h1>
+
         </div>
 
-        <form role="search">
-            <input type="search" placeholder="Search tasks...">
+
+        <!-- Search -->
+        <form role="search" action="#" method="get">
+
+            <input type="search"
+                   name="q"
+                   placeholder="Search tasks..."
+                   aria-label="Search tasks">
+
         </form>
 
+
+        <!-- User actions -->
         <div class="user-actions">
-            <button type="button">Notifications</button>
-            <button type="button">Profile</button>
+
+            <button type="button">
+                Notifications
+            </button>
+
+            <button type="button">
+                Profile
+            </button>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    data-dialog-open="create-user-dialog">
+
+                + Create User
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    data-dialog-open="create-task-dialog">
+
+                + Create Task
+
+            </button>
+
         </div>
 
     </header>
+
+
+    <!-- ========================================= -->
+    <!-- MAIN APP CONTAINER -->
+    <!-- ========================================= -->
 
     <div class="app-container">
 
         <!-- Sidebar Navigation -->
         <nav class="sidebar" aria-label="Main navigation">
+
             <ul>
-                <li><a href="#">Dashboard</a></li>
-                <li><a href="{{ url_for('tasks') }}">All Tasks</a></li>
-                <li><a href="#">Today</a></li>
-                <li><a href="#">Upcoming</a></li>
-                <li><a href="#">Completed</a></li>
+
+                <li>
+                    <a href="{{ url_for('home') }}">Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('tasks') }}">All Tasks</a>
+                </li>
+
+                <li>
+                    <a href="#">Today</a>
+                </li>
+
+                <li>
+                    <a href="#">Upcoming</a>
+                </li>
+
+                <li>
+                    <a href="#">Completed</a>
+                </li>
+
             </ul>
+
         </nav>
 
+
+        <!-- Main Content -->
         <main id="main-content">
+
             {% block content %}
             {% endblock content %}
+
         </main>
 
     </div>
 
+
+    <!-- ========================================= -->
+    <!-- CREATE USER DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog" id="create-user-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <h2>Create a New User</h2>
+
+                <p class="dialog-description">
+                    Add a user to your TaskFlow workspace.
+                </p>
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <form id="create-user-form">
+
+            <div class="dialog-body">
+
+                <div class="form-group">
+
+                    <label for="create-user-username">
+                        Username
+                    </label>
+
+                    <input type="text"
+                           id="create-user-username"
+                           name="username"
+                           placeholder="Enter username"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="create-user-email">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           id="create-user-email"
+                           name="email"
+                           placeholder="Enter email address"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-dialog-close>
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Create User
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- CREATE TASK DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog" id="create-task-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Create a New Task</h2>
+
+                <p class="dialog-description">
+                    Add a new task to your TaskFlow workspace.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <form id="create-task-form">
+
+            <div class="dialog-body">
+
+                <div class="form-group">
+
+                    <label for="create-task-title">
+                        Task Title
+                    </label>
+
+                    <input type="text"
+                           id="create-task-title"
+                           name="title"
+                           placeholder="Enter task title"
+                           required
+                           maxlength="200">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="create-task-description">
+                        Description
+                    </label>
+
+                    <textarea id="create-task-description"
+                              name="description"
+                              placeholder="Describe your task..."
+                              rows="4"></textarea>
+
+                </div>
+
+
+                <!-- Task completion status -->
+                <div class="form-group">
+
+                    <label for="task-done">
+                        Completed?
+                    </label>
+
+                    <input type="checkbox"
+                           id="task-done"
+                           name="done">
+
+                </div>
+
+
+                <!-- Task owner -->
+                <div class="form-group">
+
+                    <label for="task-owner">
+                        Assign to
+                    </label>
+
+                    <select id="task-owner"
+                            name="user_id"
+                            required>
+
+                        <option value="">
+                            Select an owner
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-dialog-close>
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Create Task
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- EDIT TASK DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog" id="edit-task-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Edit Task</h2>
+
+                <p class="dialog-description">
+                    Update the details of your task.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <form id="edit-task-form">
+
+            <input type="hidden"
+                   name="task_id"
+                   id="edit-task-id">
+
+
+            <div class="dialog-body">
+
+                <div class="form-group">
+
+                    <label for="edit-task-title">
+                        Task Title
+                    </label>
+
+                    <input type="text"
+                           id="edit-task-title"
+                           name="title"
+                           placeholder="Enter task title"
+                           required
+                           maxlength="200">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit-task-description">
+                        Description
+                    </label>
+
+                    <textarea id="edit-task-description"
+                              name="description"
+                              placeholder="Update task description..."
+                              rows="4"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-dialog-close>
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- VIEW TASK DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog" id="view-task-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Task Details</h2>
+
+                <p class="dialog-description">
+                    View the details of your task.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <div class="dialog-body">
+
+            <div class="form-group">
+
+                <label>Task Title</label>
+
+                <p id="view-task-title">
+                    Task title will appear here.
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <p id="view-task-description">
+                    Task description will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    data-dialog-close>
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- DELETE TASK DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog app-dialog-small"
+            id="delete-task-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Delete Task?</h2>
+
+                <p class="dialog-description">
+                    Are you sure you want to delete this task?
+                    This action cannot be undone.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <form id="delete-task-form">
+
+            <input type="hidden"
+                   name="task_id"
+                   id="delete-task-id">
+
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-dialog-close>
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    Delete Task
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- SUCCESS DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog app-dialog-small"
+            id="success-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Success!</h2>
+
+                <p class="dialog-description"
+                   id="success-message">
+
+                    Operation completed successfully.
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="btn btn-primary"
+                    data-dialog-close>
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- ERROR DIALOG -->
+    <!-- ========================================= -->
+
+    <dialog class="app-dialog app-dialog-small"
+            id="error-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Something Went Wrong!</h2>
+
+                <p class="dialog-description"
+                   id="error-message">
+
+                    An error occurred. Please try again.
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-dialog-close
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="btn btn-primary"
+                    data-dialog-close>
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
     <footer class="app-footer">
 
-        <p>&copy; <span id="year"></span> TaskFlow. All rights reserved.</p>
+        <p>
+            &copy; <span id="year"></span>
+            TaskFlow. All rights reserved.
+        </p>
+
 
         <nav aria-label="Footer navigation">
+
             <a href="#">Privacy Policy</a>
+
             <a href="#">Contact</a>
+
         </nav>
 
     </footer>
 
-    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script type="module"
+            src="{{ url_for('static', path='/js/main.js') }}">
+    </script>
+
+
+    {% block scripts %}
+    {% endblock scripts %}
 
 </body>
+
 </html>
