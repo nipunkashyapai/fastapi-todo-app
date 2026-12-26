@@ -33,7 +33,7 @@ async def create_user_api(
     if existing_user:
         raise HTTPException(
             status_code = status.HTTP_400_BAD_REQUEST,
-            detail = "username already taken"
+            detail = "Username already taken"
         )
 
     result = await db.execute(select(models.User).where(models.User.email == user.email))
@@ -43,7 +43,7 @@ async def create_user_api(
     if existing_email:
         raise HTTPException(
             status_code = status.HTTP_400_BAD_REQUEST,
-            detail = "a user already exists with this email"
+            detail = "A user already exists with this email"
         )
 
     new_user = models.User(
@@ -162,13 +162,7 @@ async def get_user_task_api(
     response_model = list[UserResponse]
     )
 async def get_all_users_api(db: Annotated[AsyncSession, Depends(get_db)]):
-    result = await db.execute(select(models.User).options(selectinload(models.User.tasks)))
+    result = await db.execute(select(models.User))
     users = result.scalars().all()
-
-    if not users:
-        raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail = "No Users found"
-        )
 
     return users
