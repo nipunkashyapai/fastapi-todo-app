@@ -15,7 +15,7 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    pass
+    password: str = Field(min_length = 8, max_length = 200)
 
 
 class UserResponse(UserBase):
@@ -83,3 +83,7 @@ class TaskUpdatePATCH(TaskBase):
         min_length = 1
         )
     done: bool|None = Field(default = None)
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str

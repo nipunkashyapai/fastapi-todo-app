@@ -165,3 +165,7 @@
 </section>
 
 {% endblock content %}
+
+{% block script %}
+<script type="module" src="{{ url_for('static', path='/js/main.js') }}"></script>
+{% endblock script %}

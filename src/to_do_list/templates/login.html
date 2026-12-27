@@ -1,0 +1,95 @@
+
+{% extends "auth_base.html" %}
+
+{% block title %}Login | TaskFlow{% endblock title %}
+
+{% block content %}
+
+<section class="auth-card">
+
+    <div class="auth-heading">
+
+        <h2>Welcome Back!</h2>
+
+        <p>
+            Login to your TaskFlow account to manage your tasks.
+        </p>
+
+    </div>
+
+
+    <!-- Login Form -->
+    <form id="login-form"
+          data-auth-form="login"
+          action="#"
+          method="post">
+
+        <div class="form-group">
+
+            <label for="login-email">
+                Email Address
+            </label>
+
+            <input type="email"
+                   id="login-email"
+                   name="username"
+                   placeholder="Enter your email address"
+                   autocomplete="email"
+                   required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="login-password">
+                Password
+            </label>
+
+            <input type="password"
+                   id="login-password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+        </div>
+
+
+        <!-- Authentication Error -->
+        <p id="login-error"
+           class="form-error"
+           role="alert"
+           hidden>
+        </p>
+
+
+        <button type="submit"
+                class="btn btn-primary auth-submit">
+
+            Login
+
+        </button>
+
+    </form>
+
+
+    <div class="auth-footer">
+
+        <p>
+            Don't have an account?
+
+            <a href="{{ url_for('register_user') }}">
+                Create an account
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='/js/auth.js') }}"></script>
+{% endblock scripts %}

@@ -35,6 +35,8 @@ class User(Base):
         nullable = False
     )
 
+    password_hash: Mapped[str] = mapped_column(String(200), nullable = False)
+
     tasks: Mapped[list[Task]] = relationship(
         back_populates = "user",
         cascade = "all, delete-orphan"

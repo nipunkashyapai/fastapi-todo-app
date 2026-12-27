@@ -27,6 +27,33 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(lifespan = lifespan) # app creation
 
+## user registration route
+@app.get(
+        "/register",
+        name = "register_user",
+        include_in_schema = False
+        )
+def register_page(request: Request):
+    return templates.TemplateResponse(
+        request = request,
+        name = "register.html",
+        context = {"title": "Register"}
+    )
+
+## user login route
+@app.get(
+        "/login",
+        name = "login_user",
+        include_in_schema = False
+        )
+def login_page(request: Request):
+    return templates.TemplateResponse(
+        request = request,
+        name = "login.html",
+        context = {"title": "Login"}
+    )
+
+
 BASE_DIR = Path(__file__).resolve().parent
 
 app.mount(
